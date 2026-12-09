@@ -24,19 +24,30 @@ async function api(path, method = "GET", data, signal) {
     });
   } catch (error) {
     if (error.name === "AbortError") throw error;
-    throw new Error("Could not reach Tabulate. Check that the local server is running and try again.");
+    throw new Error("Could not reach Tabulate. Check your connection and try again.");
   }
   const json = await res.json().catch(() => null);
-  if (!res.ok)
-    throw new Error(
+  if (!res.ok) {
+    const error = new Error(
       typeof json?.error === "string"
         ? json.error
         : json?.error?.message || json?.message || "The server could not complete this request.",
     );
+    error.status = res.status;
+    throw error;
+  }
   return json;
 }
 const path = () =>
   ["book", "saved", "edit", "split"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "book";
+function SignInLink() {
+  const returnTo = encodeURIComponent(location.pathname + location.search + location.hash);
+  return (
+    <a className="tb-primary" href={"/signin-with-chatgpt?return_to=" + returnTo} target="_top">
+      Sign in with ChatGPT
+    </a>
+  );
+}
 function Wordmark() {
   return (
     <span className="tb-brand">
@@ -147,6 +158,13 @@ function Saved({ rows, status, retry, start, open, duplicate, remove }) {
         <p role="status" className="tb-state">
           Opening your receipt book…
         </p>
+      ) : status === "sign-in" ? (
+        <div className="tb-empty">
+          <Icon name="book" size={40} />
+          <h2>Your private receipt book</h2>
+          <p>Sign in to save receipts and reopen them on another device.</p>
+          <SignInLink />
+        </div>
       ) : status ? (
         <div className="tb-state" role="alert">
           <p>{status}</p>
@@ -217,15 +235,19 @@ function Confirm({ choice, close }) {
         <button className="tb-secondary" onClick={close} autoFocus>
           Cancel
         </button>
-        <button
-          className="tb-primary"
-          onClick={() => {
-            close();
-            choice.run();
-          }}
-        >
-          {choice.yes}
-        </button>
+        {choice.signIn ? (
+          <SignInLink />
+        ) : (
+          <button
+            className="tb-primary"
+            onClick={() => {
+              close();
+              choice.run();
+            }}
+          >
+            {choice.yes}
+          </button>
+        )}
       </div>
     </dialog>
   );
@@ -301,7 +323,9 @@ function App() {
         setLoadStatus("");
       })
       .catch((e) => {
-        if (!ac.signal.aborted) setLoadStatus(e.message);
+        if (ac.signal.aborted) return;
+        setRows([]);
+        setLoadStatus(e.status === 401 ? "sign-in" : e.message);
       });
     return () => ac.abort();
   }, [route, listEpoch]);
@@ -406,8 +430,17 @@ function App() {
         return saved;
       } catch (e) {
         if (current.current?.key === ticket.key) {
-          setSaveState("error");
-          setNotice(e.message);
+          if (e.status === 401) {
+            setSaveState("");
+            setChoice({
+              signIn: true,
+              title: "Save to your receipt book",
+              text: "Sign in, then select Save again to add this receipt to your private book.",
+            });
+          } else {
+            setSaveState("error");
+            setNotice(e.message);
+          }
         }
         throw e;
       } finally {
