@@ -12,6 +12,8 @@ Open **Dinner for two** from Overview. Scroll to **Fries for the table** so the 
 
 The three numbers to remember are **$78 total, $39 equal, $19.50 for Alex**. Rehearse aloud once with the actual app. The silent Gradescope walkthrough is a separate deliverable.
 
+**If you open the hosted website**, use this line at 50–68 seconds: “React manages the receipt book. When I change an assignment, the browser sends the item weights to my API. A Cloudflare Worker calculates the split, and Save stores the receipt in D1 for my account.” The hosted app and the Express version use the same calculation code. The table above is the script for the Mac and GitHub Codespaces versions.
+
 ## Questions you should be able to answer
 
 - **Why have a server?** The same API validates and calculates bills for the preview and final result. The browser can’t invent a trustworthy saved total by sending one. Saved receipts survive a server restart.

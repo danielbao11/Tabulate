@@ -7,9 +7,19 @@
   "scripts": {
     "start": "node server/index.js",
     "build": "node build.mjs",
+    "build:hosted": "node build.mjs && node host/build.mjs",
     "test": "npm --prefix server test"
   },
-  "engines": {"node": ">=20.19"},
-  "dependencies": {"react": "19.2.0", "react-dom": "19.2.0"},
-  "devDependencies": {"esbuild": "0.25.12"}
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "0.31.8",
+    "drizzle-orm": "0.45.1",
+    "esbuild": "0.25.12"
+  }
 }

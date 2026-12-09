@@ -1,8 +1,10 @@
 # Tabulate
 
+**[Open the live website](https://tabulate-receipts-dbao.danielb292749.chatgpt.site)** and sign in with the ChatGPT account that owns the site. It runs in your browser, including when your Mac is off.
+
 Tabulate splits a receipt according to who shared each item. Start with **Dinner for two** on the overview and select **Review split**. Alex owes $19.50, Blair owes $58.50, and both shares add up to $78.00. **Compare splits** shows how each amount differs from an equal split. Select a person's name under **By person** to see the calculation.
 
-## Open from GitHub
+## Run a development copy on GitHub
 
 [Open Tabulate in GitHub Codespaces](https://codespaces.new/danielbao11/Tabulate?quickstart=1). Sign in and open or resume your codespace. The first launch installs the dependencies and starts Tabulate. If the app tab stays closed, open **Ports**, find **Tabulate (3000)**, and choose **Open in Browser**. Saved receipts stay in that codespace across stops and restarts. Use **Stop codespace** from [your codespaces](https://github.com/codespaces) when finished.
 
@@ -30,6 +32,8 @@ Visit **/api/health** for the active storage mode. When a MongoDB connection is 
 - **Saved receipts** lets you search, reopen, edit, duplicate, and delete receipts. Changes in one open window are version-checked before another window can overwrite them.
 
 ## Explain the code
+
+The live website runs the same interface and imports the same calculation module as the local app. The hosted API in **host/worker.js** uses Cloudflare Workers and saves receipts in D1, scoped to the signed-in account. The Mac and Codespaces versions run Express and keep their own receipt books. For a class demo of the Express backend, use the Mac download or Codespaces.
 
 **src/app.jsx** uses React components, state, and effects to manage the receipt book, navigation, saving, and asynchronous requests. **public/editor.js** handles form events and keeps an editable draft. Share buttons change item weights. The editor debounces preview requests and cancels outdated work. **public/settlement.js** renders the server's response, provides the individual explanations, and builds the reimbursement summary.
 
