@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "Tabulate receipt API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Storage mode",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/health"
+      }
+    },
+    {
+      "name": "Calculate the $78 dinner",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/calculate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"taxCents\": 0,\n  \"taxMode\": \"percent\",\n  \"taxRate\": 10,\n  \"tipCents\": 0,\n  \"tipMode\": \"percent\",\n  \"tipRate\": 20,\n  \"tipBase\": \"subtotal\",\n  \"receiptCents\": 7800,\n  \"title\": \"Dinner for two\",\n  \"people\": [\n    {\n      \"id\": \"alex\",\n      \"name\": \"Alex\"\n    },\n    {\n      \"id\": \"blair\",\n      \"name\": \"Blair\"\n    }\n  ],\n  \"payerId\": \"blair\",\n  \"items\": [\n    {\n      \"id\": \"sandwich\",\n      \"name\": \"Grilled cheese\",\n      \"cents\": 1000,\n      \"shares\": {\n        \"alex\": 1\n      },\n      \"taxable\": true\n    },\n    {\n      \"id\": \"steak\",\n      \"name\": \"Steak frites\",\n      \"cents\": 4000,\n      \"shares\": {\n        \"blair\": 1\n      },\n      \"taxable\": true\n    },\n    {\n      \"id\": \"fries\",\n      \"name\": \"Fries for the table\",\n      \"cents\": 1000,\n      \"shares\": {\n        \"alex\": 1,\n        \"blair\": 1\n      },\n      \"taxable\": true\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Save a dinner receipt",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/bills",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"taxCents\": 0,\n  \"taxMode\": \"percent\",\n  \"taxRate\": 10,\n  \"tipCents\": 0,\n  \"tipMode\": \"percent\",\n  \"tipRate\": 20,\n  \"tipBase\": \"subtotal\",\n  \"receiptCents\": 7800,\n  \"title\": \"Dinner for two\",\n  \"people\": [\n    {\n      \"id\": \"alex\",\n      \"name\": \"Alex\"\n    },\n    {\n      \"id\": \"blair\",\n      \"name\": \"Blair\"\n    }\n  ],\n  \"payerId\": \"blair\",\n  \"items\": [\n    {\n      \"id\": \"sandwich\",\n      \"name\": \"Grilled cheese\",\n      \"cents\": 1000,\n      \"shares\": {\n        \"alex\": 1\n      },\n      \"taxable\": true\n    },\n    {\n      \"id\": \"steak\",\n      \"name\": \"Steak frites\",\n      \"cents\": 4000,\n      \"shares\": {\n        \"blair\": 1\n      },\n      \"taxable\": true\n    },\n    {\n      \"id\": \"fries\",\n      \"name\": \"Fries for the table\",\n      \"cents\": 1000,\n      \"shares\": {\n        \"alex\": 1,\n        \"blair\": 1\n      },\n      \"taxable\": true\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List saved receipts",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/bills"
+      }
+    }
+  ]
+}

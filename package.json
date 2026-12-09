@@ -1,0 +1,15 @@
+{
+  "name": "tabulate-receipt-book",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An itemized receipt book for shared meals and purchases.",
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "node build.mjs",
+    "test": "npm --prefix server test"
+  },
+  "engines": {"node": ">=20.19"},
+  "dependencies": {"react": "19.2.0", "react-dom": "19.2.0"},
+  "devDependencies": {"esbuild": "0.25.12"}
+}

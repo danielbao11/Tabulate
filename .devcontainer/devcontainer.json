@@ -1,0 +1,13 @@
+{
+  "name": "Tabulate",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "postCreateCommand": "npm ci --prefix server --omit=dev --no-audit --no-fund",
+  "postStartCommand": "nohup node server/index.js > /tmp/tabulate.log 2>&1 < /dev/null &",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Tabulate",
+      "onAutoForward": "openBrowserOnce"
+    }
+  }
+}
