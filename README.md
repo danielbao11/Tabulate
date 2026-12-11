@@ -1,6 +1,6 @@
 # Tabulate
 
-**[Open the live website](https://tabulate-receipts-dbao.danielb292749.chatgpt.site)** to try a sample or split your own receipt. Anyone can calculate a split. Sign in with ChatGPT to save receipts to your private receipt book.
+**[Open the live website](https://danielbao11.github.io/Tabulate/)** to try a sample or split your own receipt. Anyone can calculate a split. Sign in with ChatGPT to save receipts to your private receipt book.
 
 Tabulate splits a receipt according to who shared each item. Start with **Dinner for two** on the overview and select **Review split**. Alex owes $19.50, Blair owes $58.50, and both shares add up to $78.00. **Compare splits** shows how each amount differs from an equal split. Select a person's name under **By person** to see the calculation.
 
