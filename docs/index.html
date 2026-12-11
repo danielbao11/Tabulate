@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Split a receipt by item, compare shares, and see exactly what each person owes.">
+  <title>Tabulate · Receipt book</title>
+  <link rel="canonical" href="https://danielbao11.github.io/Tabulate/">
+  <link rel="icon" href="https://tabulate-receipts-dbao.danielb292749.chatgpt.site/assets/mark.svg" type="image/svg+xml">
+  <style>
+    html, body { margin: 0; height: 100%; background: #f8f6ef; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe id="app" title="Tabulate receipt book" allow="clipboard-write"></iframe>
+  <script>
+    const app = document.getElementById("app");
+    const routes = new Set(["#book", "#edit", "#split", "#saved"]);
+    function openReceiptBook() {
+      const route = routes.has(location.hash) ? location.hash : "#book";
+      app.src = "https://tabulate-receipts-dbao.danielb292749.chatgpt.site/" + route;
+    }
+    openReceiptBook();
+    window.addEventListener("hashchange", openReceiptBook);
+  </script>
+  <noscript>Enable JavaScript to use Tabulate’s receipt editor.</noscript>
+</body>
+</html>
